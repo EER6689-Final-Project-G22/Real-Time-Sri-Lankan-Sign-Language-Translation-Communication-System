@@ -1,0 +1,58 @@
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+*.iml
+*.ipr
+*.iws
+.history
+# .vscode/ is kept so the team can share launch configs
+
+# ---- Flutter / Dart ----
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+app.*.symbols
+app.*.map.json
+.widget_preview/
+migrate_working_dir/
+.atom/
+.build/
+.buildlog/
+.svn/
+.swiftpm/
+
+# ---- Android ----
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+*.jks
+*.keystore
+*.class
+
+# ---- Python / FastAPI ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+*.sqlite3
+storage/
+*.log
+
+# ---- Private data: never commit ----
+datasets/
+recordings/
+raw_videos/
