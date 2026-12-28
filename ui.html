@@ -1,0 +1,110 @@
+<!doctype html><html lang="si"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>සංඥා කවුන්ටරය</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef4f5;--card:#fff;--ink:#102f3a;--sign:#f2b705;--off:#0e7c86;--line:#c9d9dd}
+@media(prefers-color-scheme:dark){:root{--bg:#0d2129;--card:#153039;--ink:#e8f3f5;--line:#2b4a54}}
+*{box-sizing:border-box}
+body{margin:0;font:17px 'Noto Sans Sinhala','Iskoola Pota',sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 24px;font-weight:800;font-size:24px}
+main{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;padding:0 16px 16px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--card);border-radius:14px;padding:16px;border-top:8px solid var(--sign);min-width:0}
+section.o{border-color:var(--off)}section.c{border-color:var(--line)}
+h2{margin:0 0 12px;font-size:19px}
+video{width:100%;border-radius:10px;background:#000;aspect-ratio:4/3}
+button{font:600 17px inherit;font-family:inherit;min-height:52px;padding:8px 18px;border:2px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;margin:4px 4px 0 0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--off);outline-offset:2px}
+#rec{width:100%;background:var(--sign);border-color:var(--sign);color:#102f3a;font-size:20px}
+#rec.on{background:#b3261e;border-color:#b3261e;color:#fff}
+input{font:inherit;width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;color:inherit}
+#send{width:100%;background:var(--off);border-color:var(--off);color:#fff}
+#log{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto}
+.m{padding:10px 14px;border-radius:14px;font-size:22px;max-width:90%}
+.s{background:var(--sign);color:#102f3a;align-self:flex-start}
+.f{background:var(--off);color:#fff;align-self:flex-end}
+</style>
+<header>සංඥා කවුන්ටරය</header>
+<main>
+<section><h2>ඔබේ සංඥාව</h2>
+<video id="v" autoplay playsinline muted></video>
+<button id="rec">Camera on කරන්න</button>
+<p id="st" aria-live="polite">Camera එක on කරන්න.</p><div id="top"></div></section>
+<section class="c"><h2>සංවාදය</h2><div id="log"></div>
+<button id="clear">සංවාදය මකන්න</button></section>
+<section class="o"><h2>නිලධාරියාගේ පිළිතුර</h2>
+<input id="t" list="words" placeholder="සිංහලෙන් type කරන්න"><datalist id="words"></datalist>
+<button id="send">සංඥාවෙන් පෙන්වන්න</button>
+<p id="msg" aria-live="polite"></p><div id="opts"></div>
+<video id="sv" muted playsinline controls hidden></video></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),cv=document.createElement('canvas');
+let on=false,frames=[],job;
+const json=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json()};
+function say(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').append(d);d.scrollIntoView({block:'nearest'})}
+function choices(box,list,fn){$(box).textContent='';list.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$(box).textContent='';fn(t)};$(box).append(b)})}
+let run=0,timer,queue=[],busy=false,gap=0;
+function grab(){
+  if(!on||!$('v').videoWidth||queue.length>60)return;
+  cv.width=$('v').videoWidth;cv.height=$('v').videoHeight;cv.getContext('2d').drawImage($('v'),0,0);
+  queue.push(new Promise(r=>cv.toBlob(r,'image/jpeg',.8)));
+}
+async function classify(list){
+  $('top').textContent='';
+  const a=await json('/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(list)});
+  if(!a.length){$('st').textContent='හඳුනාගත නොහැක. නැවත කරන්න.';return}
+  say(a[0],'s');$('st').textContent='යැව්වා: '+a[0];
+  const msg=$('log').lastChild,x=document.createElement('button');x.textContent='වැරදියි, මකන්න';
+  x.onclick=()=>{msg.remove();x.remove()};$('top').append(x);
+}
+async function process(id){
+  while(on&&id===run){
+    if(!queue.length){await new Promise(r=>setTimeout(r,50));continue}
+    try{
+      const d=new FormData();d.append('file',await queue.shift());
+      const r=await json('/points',{method:'POST',body:d});
+      if(id!==run)return;
+      if(r.f){frames.push(r.f);gap=0;$('st').textContent='සංඥාව බලනවා...'}
+      else if(frames.length)gap++;
+      // අත නොපෙනී frames 8ක් ගියොත් (හෝ දිග වැඩි නම්) සංඥාව ඉවරයි
+      if(gap>=8||frames.length>=60){
+        const list=frames;frames=[];gap=0;
+        if(list.length>=8)await classify(list);
+      }
+    }catch{frames=[];gap=0;$('st').textContent='Server එක සමඟ සම්බන්ධ විය නොහැක'}
+  }
+}
+$('rec').onclick=async()=>{
+  if(on){
+    on=false;run++;clearInterval(timer);$('v').srcObject.getTracks().forEach(t=>t.stop());$('v').srcObject=null;
+    $('rec').textContent='Camera on කරන්න';$('rec').className='';$('st').textContent='Camera එක off';return;
+  }
+  $('rec').disabled=true;
+  try{$('v').srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640}})}
+  catch{$('st').textContent='Camera අවසරය දෙන්න';$('rec').disabled=false;return}
+  on=true;frames=[];queue=[];gap=0;$('rec').disabled=false;$('rec').textContent='Camera off කරන්න';$('rec').className='on';
+  $('st').textContent='සංඥාව කර, අත පහත් කරන්න.';timer=setInterval(grab,100);process(++run);
+};
+async function play(t){
+  const r=await json('/reply?text='+encodeURIComponent(t));
+  say(t,'f');$('sv').hidden=!r.video;
+  $('msg').textContent=r.video?'':'මේ පිළිතුරට සංඥා video එකක් නැත.';
+  if(r.video){$('sv').src=r.video;$('sv').play()}
+}
+async function send(){
+  const t=$('t').value.trim();if(!t)return;
+  $('msg').textContent='බලමින්...';$('opts').textContent='';$('sv').hidden=true;
+  try{
+    if((await json('/reply?text='+encodeURIComponent(t))).video)return await play(t);
+    const a=await json('/suggest?text='+encodeURIComponent(t));
+    $('msg').textContent=a.length?'ඔබ අදහස් කළ වාක්‍යය තෝරන්න':'ගැලපෙන පිළිතුරක් නැත.';
+    choices('opts',a,play);
+  }catch{$('msg').textContent='දෝෂයක්. නැවත උත්සාහ කරන්න.'}
+}
+$('send').onclick=send;
+$('t').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
+$('clear').onclick=()=>$('log').textContent='';
+json('/concepts').then(a=>a.forEach(t=>$('words').append(new Option(t))));
+</script>

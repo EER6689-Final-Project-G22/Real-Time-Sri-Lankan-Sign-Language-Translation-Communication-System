@@ -1,0 +1,34 @@
+
+[Adjectives] Bad, Beautiful, Careful, Cold, Deaf, Deep, Different, Difficult, Double, Fast, Fat, Free, Full, Good, Happy, Hard, Healthy, High, Independent, Less, Loose, Low, Next, Nice, Not good, Old, Past, Positive, Present, Quick, Rich, Same, Senior, Small, Soft, Strong, Thirsty, Tight, Ugly, Welcome, Wrong
+
+[Adverb] Again, Also, Can, Cant, Clearly, Dont, Dont know, Here, Instead, Never, Not like (dislike), When, Where, Why
+
+[Colors] Black, Blue, Brown, Color, Gold, Gray, Green, Grey, Orange, Pink, Purple, Red, White, Yellow
+
+[Conjunctions] Or
+
+[Days] Day, Day after tomorrow, Evening, Friday, Good evening, Good morning, Good night, Hour, Monday, Morning, Night, Saturday, Seconds, Sunday, Thursday, Time, Today, Tomorrow, Tuesday, Wednesday, Week, Yesterday
+
+[Determiner] No
+
+[Greetings] Alright, Ayubowan, Hello, How are you, Thank you
+
+[Interjection] Yes
+
+[Months] April, August, December, February, January, July, June, March, May, Month, November, October, September, Year
+
+[Nouns] Article, Bag, Bed, Book, Camera, Card, Cat, Ceiling fan, Cell phone, Chain, Children, Choice, Clothing, Computer, Cow, Crocodile, Culture, Door, Elephant, Eye, Eyes, Face, Fever, Flower, Food, Group, Gun, Hat, He, Health, Hill, How many, How much, I, Impact, Internet, Key, Laptop, List, Lock, Middle, Milk, Mind, Money, Moon, Movie, My, Network, None, Ok, Our, Paint, Part, Path, Peace, Pencil, Phone, Pocket, Point, Problem, Radio, Ring, Sand, Saree, Shirt, Sign, Sign language, Skirt, Society, Song, Squirrel, Street, Structure, Suit, Table, Tea, Team, Technology, Telephone, They, Tree, Weather, Who, Whom, Whose, Window, You
+
+[Numbers] 1. one, 10. ten, 11. eleven, 12. twelve, 13. thirteen, 14. fourteen, 15. fifteen, 16. sixteen, 17. seventeen, 18. eighteen, 19. nineteen, 2. two, 20. twenty, 3. three, 4. four, 5. five, 6. six, 7. seven, 8. eight, 9. nine, Addition, Count, Divide, Equal, Multiplication, Subtraction
+
+[People] Aunt, Baby, Bro, Brother in law, Child, Daughter, Doctor, Elder bro, Elder sister, Families, Family, Father, Grand father, Grand mother, Grand son, Husband, Lady, Man, Mother, Player, Police, Relations, She, Sister, Sister in law, Son, Thief, Uncle, Us, Wife, Younger bro, Younger sister
+
+[Places] Airport, Bank, Bus station, Church, Hospital, House, Location, Next door, Police station, Road, Shop, Temple, Train station
+
+[Preposition] After, Around, In, Inside, Near, On, Out, Over, Than, To, Until, Up
+
+[Vehicles] Bicycle, Boat, Bus, Car, Motorcycle, Plane, Tire, Train, Van, Vehicle
+
+[Verbs] Allow, Bathe, Boil, Break, Bring, Buy, Carry, Change, Choose, Click, Come, Connect, Cook, Copy, Cough, Cover, Cry, Cut, Dance, Done, Draw, Drink, Eat, Enter, Erase, Exchange, Feel, Fight, Follow, Get up, Give, Go, Guide, Hang, Hear, Help, Hit, How, I know, Jump, Knock, Laugh, Lead, Let, Like, Listen, Look, Love, Make, Meet, Now, Open, Order, Peeing, Play, Pull, Put, Quickly, Run, Scratch, Search, See, Select, Sell, Show, Sit, Sleep, Smile, Stop, Study, Sweep, Swim, Take, Talk, Teach, Tear, Tell, Text, Think, Throw, Trust, Understand, Use, Visit, Walk, Want, Wash, Watch, Work, Write
+
+Example path: Adjectives/Bad/Bad_001.mov

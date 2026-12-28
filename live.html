@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:18px sans-serif;margin:16px;max-width:640px}video{width:100%;background:#000}button{font:inherit;min-height:48px;margin:4px}#out{font-size:28px;min-height:40px}</style>
+<video id="v" autoplay playsinline muted></video>
+<button id="start">Camera on</button><button id="stop">Camera off</button>
+<p id="status">Camera එක off</p><p id="out"></p>
+<div id="check" hidden><button id="yes">හරි</button><button id="no">වැරදියි</button></div>
+<div id="log"></div>
+<script>
+const $=id=>document.getElementById(id), c=document.createElement('canvas');
+let stream=null, run=0, last=[], shown=null;
+$('start').onclick=async()=>{
+  if(stream)return;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:640}});}
+  catch{$('status').textContent='Camera එක open කළ නොහැක';return;}
+  $('v').srcObject=stream;$('status').textContent='සංඥාව පෙන්වන්න';loop(++run);
+};
+$('stop').onclick=()=>{run++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('status').textContent='Camera එක off';};
+async function loop(id){
+  if(id!==run)return;
+  if($('v').videoWidth){
+    c.width=$('v').videoWidth;c.height=$('v').videoHeight;
+    c.getContext('2d').drawImage($('v'),0,0);
+    const d=new FormData();
+    d.append('file',await new Promise(r=>c.toBlob(r,'image/jpeg',0.8)));
+    try{
+      const r=await(await fetch('/frame',{method:'POST',body:d})).json();
+      if(id!==run)return;
+      last=[...last,r.text].slice(-5);
+      if(r.hand===false){shown=null;$('status').textContent='අත පේන්නේ නැත';}
+      else $('status').textContent=r.text?'බලමින්...':'හඳුනාගත නොහැක';
+      // frame 5ක් එකම නම් විතරක් පෙන්වනවා
+      if(r.text&&last.length===5&&last.every(t=>t===r.text)&&r.text!==shown){
+        shown=r.text;$('out').textContent=r.text;$('check').hidden=false;
+      }
+    }catch{$('status').textContent='Server දෝෂයක්';}
+  }
+  setTimeout(()=>loop(id),200);
+}
+$('yes').onclick=()=>{const p=document.createElement('p');p.textContent='✔ '+$('out').textContent;$('log').prepend(p);$('out').textContent='';$('check').hidden=true;};
+$('no').onclick=()=>{$('out').textContent='';$('check').hidden=true;shown=null;last=[];};
+</script>
+<hr>
+<h3>Officer ගේ පිළිතුර</h3>
+<input id="reply" placeholder="සිංහලෙන් type කර Enter ඔබන්න" style="font:inherit;min-height:48px;width:100%;box-sizing:border-box">
+<p id="msg"></p><div id="opts"></div>
+<video id="sign" muted playsinline controls hidden style="width:280px;max-width:100%"></video>
+<script>
+let seq=0;
+async function get(u,t){return (await fetch(u+'?text='+encodeURIComponent(t))).json();}
+async function play(t){
+  const r=await get('/reply',t);
+  $('opts').textContent='';
+  $('sign').hidden=!r.video;
+  $('msg').textContent=r.video?t:'මෙම පිළිතුරට සංඥා video එකක් නැත.';
+  if(r.video){$('sign').src=r.video;$('sign').play();}
+}
+$('reply').onkeydown=async e=>{
+  if(e.key!=='Enter'||e.isComposing||!$('reply').value.trim())return;
+  const id=++seq,t=$('reply').value;
+  $('opts').textContent='';$('sign').hidden=true;$('msg').textContent='බලමින්...';
+  try{
+    // හරියටම ගැලපෙනවා නම් කෙලින්ම play වෙනවා
+    if((await get('/reply',t)).video){if(id===seq)await play(t);return;}
+    const a=await get('/suggest',t);
+    if(id!==seq)return;
+    $('msg').textContent=a.length?'ඔබ අදහස් කළ වාක්‍යය තෝරන්න':'ගැලපෙන පිළිතුරක් නැත.';
+    a.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>play(s);$('opts').append(b);});
+  }catch{$('msg').textContent='දෝෂයක්. නැවත උත්සාහ කරන්න.';}
+};
+</script>

@@ -1,0 +1,10 @@
+mediapipe
+opencv-python
+pandas
+scikit-learn
+joblib
+fastapi
+uvicorn
+python-multipart
+sentence-transformers
+anthropic

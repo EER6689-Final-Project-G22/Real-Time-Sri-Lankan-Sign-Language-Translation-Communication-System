@@ -1,0 +1,74 @@
+<!doctype html><html lang="si"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Signs උගන්වන්න</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef4f5;--card:#fff;--ink:#102f3a;--sign:#f2b705;--off:#0e7c86;--line:#c9d9dd}
+@media(prefers-color-scheme:dark){:root{--bg:#0d2129;--card:#153039;--ink:#e8f3f5;--line:#2b4a54}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1100px;padding:16px;font:17px 'Noto Sans Sinhala','Iskoola Pota',sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}h1{font-size:26px;margin:4px 0}
+a{color:inherit;font-weight:600;border:2px solid var(--off);border-radius:10px;padding:10px 18px;text-decoration:none}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-top:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.g{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:5px solid var(--off)}.me h2{border-color:var(--sign)}
+video{width:100%;aspect-ratio:4/3;background:#000;border-radius:10px}
+select,button{font:inherit;font-weight:600;min-height:52px;padding:8px 18px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+select{width:100%}button{cursor:pointer;margin:4px 4px 0 0}
+#go{background:var(--sign);border-color:var(--sign);color:#102f3a}#train{background:var(--off);border-color:var(--off);color:#fff}
+#count{display:inline-block;margin-top:8px;font-weight:600}
+#big{font-size:52px;font-weight:800;text-align:center;min-height:80px;margin:8px 0}
+pre{white-space:pre-wrap;margin:8px 0 0}
+</style>
+<header><h1>Signs උගන්වන්න</h1><a href="/app">සංවාදයට යන්න</a></header>
+<div class="card"><label for="sel">උගන්වන sign එක</label><select id="sel"></select><span id="count"></span></div>
+<div class="g"><div class="card"><h2>මේ විදිහට කරන්න</h2><video id="ref" autoplay loop muted playsinline></video></div>
+<div class="card me"><h2>ඔබේ camera එක</h2><video id="v" autoplay muted playsinline></video></div></div>
+<div class="card"><p id="big" aria-live="polite">සූදානම්</p>
+<button id="go">10 පාරක් record කරන්න</button><button id="halt">නවත්වන්න</button><button id="train">Train කරන්න</button>
+<pre id="out"></pre></div>
+<script>
+const $=i=>document.getElementById(i),c=document.createElement('canvas'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let stop=false,busy=false,names={},counts={};
+const json=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json()};
+function show(){const k=$('sel').value;$('ref').src='/videos/'+encodeURIComponent(names[k].video);$('count').textContent='Record කළ ගණන: '+(counts[k]||0)}
+async function load(){
+  [names,counts]=await Promise.all([json('/list'),json('/counts')]);
+  for(const k in names)$('sel').add(new Option(names[k].si+' ('+k+')',k));show();
+}
+$('sel').onchange=show;$('halt').onclick=()=>stop=true;
+async function one(label){
+  for(const n of [3,2,1]){$('big').textContent=n;await wait(700)}
+  $('big').textContent='දැන් කරන්න';
+  const blobs=[];
+  for(let i=0;i<30;i++){
+    c.width=$('v').videoWidth;c.height=$('v').videoHeight;c.getContext('2d').drawImage($('v'),0,0);
+    blobs.push(new Promise(r=>c.toBlob(r,'image/jpeg',.8)));await wait(100);
+  }
+  $('big').textContent='Save වෙනවා...';
+  const frames=[];
+  for(const b of await Promise.all(blobs)){
+    const d=new FormData();d.append('file',b);
+    const r=await json('/points',{method:'POST',body:d});if(r.f)frames.push(r.f);
+  }
+  if(frames.length<8){$('big').textContent='අත හරියට පෙනුණේ නැත';await wait(1500);return}
+  const r=await json('/sample?label='+encodeURIComponent(label),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(frames)});
+  counts[label]=r.count;show();
+}
+$('go').onclick=async()=>{
+  if(busy)return;busy=true;stop=false;$('sel').disabled=true;
+  try{
+    $('v').srcObject=$('v').srcObject||await navigator.mediaDevices.getUserMedia({video:{width:640}});
+    await wait(1500);
+    for(let i=0;i<10&&!stop;i++)await one($('sel').value);
+    $('big').textContent='ඉවරයි. Train වෙනවා...';busy=false;await $('train').onclick();$('big').textContent='Train ඉවරයි';
+  }catch{$('big').textContent='දෝෂයක්. Camera සහ server බලන්න.'}
+  busy=false;$('sel').disabled=false;
+};
+$('train').onclick=async()=>{
+  if(busy)return;busy=true;$('out').textContent='Train වෙනවා... විනාඩි කිහිපයක් ඉන්න.';
+  try{$('out').textContent=(await json('/train',{method:'POST'})).log}
+  catch{$('out').textContent='Train වුණේ නැත. Command Prompt එක බලන්න.'}
+  busy=false;
+};
+load();
+</script>

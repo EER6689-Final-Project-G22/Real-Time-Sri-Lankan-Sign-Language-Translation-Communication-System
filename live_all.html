@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:18px sans-serif;margin:16px;max-width:640px}video{width:100%}button{font:inherit;min-height:48px;margin:4px}</style>
+<video id="v" autoplay playsinline muted></video>
+<button id="start">සංඥාව පටන් ගන්න</button><button id="stop">ඉවරයි</button>
+<p id="status"></p><div id="top"></div><h2 id="chosen"></h2>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), c=document.createElement('canvas');
+let on=false, frames=[], job=null;
+async function loop(){
+  while(on){
+    if(el('v').videoWidth){
+      c.width=el('v').videoWidth;c.height=el('v').videoHeight;
+      c.getContext('2d').drawImage(el('v'),0,0);
+      const d=new FormData();
+      d.append('file',await new Promise(r=>c.toBlob(r,'image/jpeg',0.8)));
+      const r=await(await fetch('/points',{method:'POST',body:d})).json();
+      if(r.f)frames.push(r.f);
+      el('status').textContent='Record වෙනවා: '+frames.length;
+    }
+    await new Promise(r=>setTimeout(r,100));
+  }
+}
+el('start').onclick=async()=>{
+  if(on)return;
+  try{if(!el('v').srcObject)el('v').srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640}});}
+  catch{el('status').textContent='Camera එක open කළ නොහැක';return;}
+  on=true;frames=[];el('top').textContent='';el('chosen').textContent='';job=loop();
+};
+el('stop').onclick=async()=>{
+  if(!on)return;
+  on=false;await job;
+  if(frames.length<3){el('status').textContent='අත හරියට පෙනුණේ නැත. නැවත කරන්න.';return;}
+  const a=await(await fetch('/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(frames)})).json();
+  el('status').textContent='නිවැරදි එක තෝරන්න';
+  a.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{el('chosen').textContent=t;el('top').textContent='';};el('top').append(b);});
+};
+})();
+</script>

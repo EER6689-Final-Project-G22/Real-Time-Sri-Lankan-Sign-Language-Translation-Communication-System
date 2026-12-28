@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:18px sans-serif;margin:16px}button,input,select{font:inherit;min-height:48px;margin:4px 0;max-width:100%}video{width:100%}</style>
+<h3>සංඥා → සිංහල</h3>
+<input type="file" id="cam" accept="video/*" capture="environment">
+<p id="out"></p>
+<div id="check" hidden><button id="yes">හරි</button> <button id="no">වැරදියි, නැවත</button></div>
+<h3>සිංහල → සංඥා</h3>
+<select id="list"><option value="">පිළිතුරක් තෝරන්න</option></select><br>
+<input id="text" placeholder="හෝ type කරන්න"> <button id="send">පෙන්වන්න</button>
+<p id="msg"></p><div id="opts"></div><video id="vid" controls playsinline hidden></video>
+<script>
+const $=id=>document.getElementById(id);
+fetch('/concepts').then(r=>r.json()).then(a=>a.forEach(t=>$('list').add(new Option(t,t))));
+$('list').onchange=()=>$('text').value=$('list').value;
+$('cam').onchange=async()=>{
+  if(!$('cam').files[0])return;
+  const d=new FormData();d.append('file',$('cam').files[0]);
+  $('out').textContent='බලමින්...';$('check').hidden=true;
+  try{const r=await(await fetch('/recognise',{method:'POST',body:d})).json();
+    $('out').textContent=r.text||'හඳුනාගත නොහැක. නැවත උත්සාහ කරන්න.';
+    $('check').hidden=!r.text;}
+  catch{$('out').textContent='දෝෂයක්. නැවත උත්සාහ කරන්න.';}
+  $('cam').value='';
+};
+$('yes').onclick=()=>{$('out').textContent+=' ✔ තහවුරුයි';$('check').hidden=true};
+$('no').onclick=()=>{$('out').textContent='';$('check').hidden=true;$('cam').click()};
+async function play(t){
+  const r=await(await fetch('/reply?text='+encodeURIComponent(t))).json();
+  $('vid').hidden=!r.video;
+  $('msg').textContent=r.video?t:'මෙම පිළිතුරට සංඥා video එකක් නැත.';
+  if(r.video){$('vid').src=r.video;$('vid').play();}
+}
+$('send').onclick=async()=>{
+  $('opts').textContent='';$('vid').hidden=true;$('msg').textContent='බලමින්...';
+  try{
+    const a=await(await fetch('/suggest?text='+encodeURIComponent($('text').value))).json();
+    $('msg').textContent=a.length?'ඔබ අදහස් කළ වාක්‍යය තෝරන්න':'ගැලපෙන පිළිතුරක් නැත. වෙනත් ලෙස type කරන්න.';
+    a.forEach(t=>{const x=document.createElement('button');x.textContent=t;x.onclick=()=>play(t);$('opts').append(x);});
+  }catch{$('msg').textContent='දෝෂයක්. නැවත උත්සාහ කරන්න.';}
+};
+</script>

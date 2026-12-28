@@ -56,3 +56,6 @@ storage/
 datasets/
 recordings/
 raw_videos/
+Dataset - Original/
+sign_videos/
+__pycache__/
