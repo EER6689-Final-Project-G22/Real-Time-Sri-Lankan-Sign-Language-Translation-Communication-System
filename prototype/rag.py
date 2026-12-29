@@ -3,7 +3,7 @@ LLM eka aluth wakya liyanne naha, approved ID ekak witharak denawa."""
 import json, os
 from sentence_transformers import SentenceTransformer
 
-with open("concepts.json", encoding="utf-8") as f:
+with open("../slsl/rag/knowledge_base/concepts.json", encoding="utf-8") as f:
     concepts = json.load(f)
 
 # Wakyaya saha eya kiyana wenath widi ("examples")

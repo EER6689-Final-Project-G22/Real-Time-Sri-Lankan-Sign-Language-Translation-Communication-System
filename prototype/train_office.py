@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.ensemble import ExtraTreesClassifier
 from train_utils import sign_name, to_vector
 
-concepts = json.load(open("concepts.json", encoding="utf-8"))
+concepts = json.load(open("../slsl/rag/knowledge_base/concepts.json", encoding="utf-8"))
 df = pd.read_csv("landmarks.csv")
 cols = [f"f{i}" for i in range(130)]
 data = [(sign_name(v), g[cols].values) for v, g in df.groupby("video", sort=False)]
@@ -83,10 +83,10 @@ for k in (1, 3):
     print(f"Top-{k} accuracy: {np.mean(hit):.1%}")
 joblib.dump(fit(data + mine), "model_all.joblib", compress=3)
 
-Path("sign_videos").mkdir(exist_ok=True)
+Path("../data/sign_videos").mkdir(exist_ok=True)
 for name, c in concepts.items():
     v = sorted(x for x in Path(sys.argv[1]).glob(f"*/{name}/**/*")
                if x.suffix.lower() in {".mp4", ".mov"})
     if v:
-        shutil.copy(v[0], Path("sign_videos") / c["video"])
+        shutil.copy(v[0], Path("../data/sign_videos") / c["video"])
 print("model_all.joblib save una")

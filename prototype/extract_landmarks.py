@@ -21,7 +21,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 VIDEO_DIR = Path("videos")
-MODEL = "hand_landmarker.task"
+MODEL = "../assets/mediapipe/hand_landmarker.task"
 OUTPUT = "landmarks.csv"
 EVERY_NTH_FRAME = 5
 

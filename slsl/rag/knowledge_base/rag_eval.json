@@ -1,0 +1,568 @@
+[
+ {
+  "text": "මට උදව් කරන්න පුළුවන්ද",
+  "expected": [
+   "Help"
+  ],
+  "kind": "question",
+  "split": "dev"
+ },
+ {
+  "text": "කරුණාකර මට සහාය දෙන්න",
+  "expected": [
+   "Help",
+   "Give"
+  ],
+  "kind": "polite request",
+  "split": "test"
+ },
+ {
+  "text": "මට පොඩි උදව්වක් ඕන",
+  "expected": [
+   "Help"
+  ],
+  "kind": "colloquial",
+  "split": "dev"
+ },
+ {
+  "text": "බොහොම ස්තුතියි ඔබට",
+  "expected": [
+   "Thank you"
+  ],
+  "kind": "statement",
+  "split": "test"
+ },
+ {
+  "text": "ගොඩක් ස්තූතියි මහත්තයා",
+  "expected": [
+   "Thank you"
+  ],
+  "kind": "colloquial",
+  "split": "dev"
+ },
+ {
+  "text": "ඔබේ හැඳුනුම්පත දෙන්න",
+  "expected": [
+   "Card",
+   "Give"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "අයිඩී කාඩ් එක පෙන්වන්න",
+  "expected": [
+   "Card",
+   "Show"
+  ],
+  "kind": "colloquial",
+  "split": "dev"
+ },
+ {
+  "text": "මෙතන අත්සන තබන්න",
+  "expected": [
+   "Sign"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "පහළින් ඔබේ අත්සන යොදන්න",
+  "expected": [
+   "Sign"
+  ],
+  "kind": "formal",
+  "split": "dev"
+ },
+ {
+  "text": "හෙට ආපහු එන්න",
+  "expected": [
+   "Tomorrow",
+   "Come"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "හෙට දවසේ පැමිණෙන්න",
+  "expected": [
+   "Tomorrow",
+   "Come"
+  ],
+  "kind": "formal",
+  "split": "dev"
+ },
+ {
+  "text": "අද කාර්යාලය විවෘතයි",
+  "expected": [
+   "Today"
+  ],
+  "kind": "statement",
+  "split": "test"
+ },
+ {
+  "text": "ගාස්තුව ගෙවන්න",
+  "expected": [
+   "Money"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "සල්ලි ගෙවන්න ඕනේ",
+  "expected": [
+   "Money"
+  ],
+  "kind": "colloquial",
+  "split": "test"
+ },
+ {
+  "text": "රෝහලට යන්න",
+  "expected": [
+   "Hospital",
+   "Go"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "ඉස්පිරිතාලෙට යන්න ඕනේ",
+  "expected": [
+   "Hospital",
+   "Go"
+  ],
+  "kind": "colloquial",
+  "split": "test"
+ },
+ {
+  "text": "පොලිසියට පැමිණිල්ලක් කරන්න",
+  "expected": [
+   "Police"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "බැංකුවට යන්න",
+  "expected": [
+   "Bank",
+   "Go"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "ඔබේ ගෙදර කොහෙද",
+  "expected": [
+   "House",
+   "Where"
+  ],
+  "kind": "question",
+  "split": "dev"
+ },
+ {
+  "text": "ආයෙත් කියන්න",
+  "expected": [
+   "Again",
+   "Tell"
+  ],
+  "kind": "colloquial",
+  "split": "test"
+ },
+ {
+  "text": "කරුණාකර නැවත කියන්න",
+  "expected": [
+   "Again",
+   "Tell"
+  ],
+  "kind": "polite request",
+  "split": "dev"
+ },
+ {
+  "text": "මෙතන නම ලියන්න",
+  "expected": [
+   "Write"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "පෝරමය පුරවන්න",
+  "expected": [
+   "Write"
+  ],
+  "kind": "formal",
+  "split": "dev"
+ },
+ {
+  "text": "ඇතුලට පැමිණෙන්න",
+  "expected": [
+   "Come"
+  ],
+  "kind": "formal",
+  "split": "test"
+ },
+ {
+  "text": "ඔබට දැන් යන්න පුළුවන්",
+  "expected": [
+   "Go"
+  ],
+  "kind": "statement",
+  "split": "dev"
+ },
+ {
+  "text": "ඔයාට තේරුණාද",
+  "expected": [
+   "Understand"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "මට තේරුම් ගියා",
+  "expected": [
+   "Understand"
+  ],
+  "kind": "statement",
+  "split": "dev"
+ },
+ {
+  "text": "ඔබට තියෙන ප්‍රශ්නය මොකක්ද",
+  "expected": [
+   "Problem"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "ගැටලුව කියන්න",
+  "expected": [
+   "Problem",
+   "Tell"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "වැසිකිළිය කොතනද",
+  "expected": [
+   "Where"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "ඔබ එන්නේ කවදාද",
+  "expected": [
+   "When",
+   "Come"
+  ],
+  "kind": "question",
+  "split": "dev"
+ },
+ {
+  "text": "ඇයි ඔබ පරක්කු වුණේ",
+  "expected": [
+   "Why"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "සඳුදා එන්න",
+  "expected": [
+   "Monday",
+   "Come"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "සිකුරාදා දවසට එන්න",
+  "expected": [
+   "Friday",
+   "Come"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "ඔබේ තාත්තාගේ නම",
+  "expected": [
+   "Father"
+  ],
+  "kind": "phrase",
+  "split": "dev"
+ },
+ {
+  "text": "අම්මා කොහෙද",
+  "expected": [
+   "Mother",
+   "Where"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "ඔව් ඒක හරි",
+  "expected": [
+   "Yes",
+   "Alright"
+  ],
+  "kind": "statement",
+  "split": "dev"
+ },
+ {
+  "text": "ආයුබෝවන් මහත්මයා",
+  "expected": [
+   "Ayubowan",
+   "Hello"
+  ],
+  "kind": "greeting",
+  "split": "test"
+ },
+ {
+  "text": "හායි කොහොමද",
+  "expected": [
+   "Hello",
+   "Ayubowan"
+  ],
+  "kind": "greeting",
+  "split": "dev"
+ },
+ {
+  "text": "ඔබේ දුරකථන අංකය දෙන්න",
+  "expected": [
+   "Telephone",
+   "Give"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "මට උණ තියෙනවා",
+  "expected": [
+   "Fever"
+  ],
+  "kind": "statement",
+  "split": "dev"
+ },
+ {
+  "text": "දරුවාට කැස්ස තියෙනවා",
+  "expected": [
+   "Cough"
+  ],
+  "kind": "statement",
+  "split": "test"
+ },
+ {
+  "text": "වතුර ටිකක් බොන්න",
+  "expected": [
+   "Drink"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "කෑම කාලද",
+  "expected": [
+   "Eat"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "දැන් වෙලාව කීයද",
+  "expected": [
+   "Time"
+  ],
+  "kind": "question",
+  "split": "dev"
+ },
+ {
+  "text": "අපි හෙට හමුවෙමු",
+  "expected": [
+   "Meet",
+   "Tomorrow"
+  ],
+  "kind": "statement",
+  "split": "test"
+ },
+ {
+  "text": "මේ ලියවිල්ල බලන්න",
+  "expected": [
+   "See"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "ළඟම කඩේ කොහෙද",
+  "expected": [
+   "Shop",
+   "Where"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "ඒ ස්ථානය පෙන්වන්න",
+  "expected": [
+   "Location",
+   "Show"
+  ],
+  "kind": "request",
+  "split": "dev"
+ },
+ {
+  "text": "මට ඒ ලියුම දෙන්න",
+  "expected": [
+   "Give"
+  ],
+  "kind": "request",
+  "split": "test"
+ },
+ {
+  "text": "කරුණාකර මෙතන නවතින්න",
+  "expected": [
+   "Stop"
+  ],
+  "kind": "polite request",
+  "split": "dev"
+ },
+ {
+  "text": "ඔබට හොඳින්ද",
+  "expected": [
+   "Good",
+   "Hello",
+   "Ayubowan"
+  ],
+  "kind": "question",
+  "split": "test"
+ },
+ {
+  "text": "හරි කමක් නැහැ",
+  "expected": [
+   "Alright"
+  ],
+  "kind": "tricky (negation word, positive meaning)",
+  "split": "dev"
+ },
+ {
+  "text": "මට උදව් එපා",
+  "expected": [],
+  "kind": "negation",
+  "split": "test"
+ },
+ {
+  "text": "හෙට එන්න එපා",
+  "expected": [],
+  "kind": "negation",
+  "split": "dev"
+ },
+ {
+  "text": "අත්සන් කරන්න එපා",
+  "expected": [],
+  "kind": "negation",
+  "split": "test"
+ },
+ {
+  "text": "මට තේරුණේ නැහැ",
+  "expected": [],
+  "kind": "negation",
+  "split": "dev"
+ },
+ {
+  "text": "සල්ලි ගෙවන්න එපා",
+  "expected": [],
+  "kind": "negation",
+  "split": "test"
+ },
+ {
+  "text": "අද එන්න බැහැ",
+  "expected": [],
+  "kind": "negation",
+  "split": "dev"
+ },
+ {
+  "text": "රෝහලට යන්න එපා",
+  "expected": [],
+  "kind": "negation",
+  "split": "test"
+ },
+ {
+  "text": "මෙතන නොලියන්න",
+  "expected": [],
+  "kind": "negation",
+  "split": "dev"
+ },
+ {
+  "text": "පැය දෙකක් ඉන්න",
+  "expected": [
+   "Hour"
+  ],
+  "kind": "number",
+  "split": "test"
+ },
+ {
+  "text": "රුපියල් 500ක් ගෙවන්න",
+  "expected": [
+   "Money"
+  ],
+  "kind": "number",
+  "split": "dev"
+ },
+ {
+  "text": "ගාස්තුව රුපියල් පන්සියයයි",
+  "expected": [
+   "Money"
+  ],
+  "kind": "number",
+  "split": "test"
+ },
+ {
+  "text": "දින තුනකින් එන්න",
+  "expected": [
+   "Day",
+   "Come"
+  ],
+  "kind": "number",
+  "split": "dev"
+ },
+ {
+  "text": "අද වැස්ස වගේ",
+  "expected": [],
+  "kind": "out of domain",
+  "split": "test"
+ },
+ {
+  "text": "කාර්යාලය වසා ඇත",
+  "expected": [],
+  "kind": "out of domain",
+  "split": "dev"
+ },
+ {
+  "text": "විදුලි බිල ඉහළ ගිහින්",
+  "expected": [],
+  "kind": "out of domain",
+  "split": "test"
+ },
+ {
+  "text": "ගුවන් ගමන් බලපත්‍රය අලුත් කරන්න",
+  "expected": [],
+  "kind": "out of domain",
+  "split": "dev"
+ },
+ {
+  "text": "ඉඩම් ඔප්පුව සහතික කරන්න",
+  "expected": [],
+  "kind": "out of domain",
+  "split": "test"
+ },
+ {
+  "text": "ඩොලර් අනුපාතය කීයද",
+  "expected": [],
+  "kind": "out of domain",
+  "split": "dev"
+ }
+]

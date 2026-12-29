@@ -2,151 +2,510 @@
  "Ayubowan": {
   "si": "ආයුබෝවන්",
   "video": "Ayubowan.mp4",
-  "examples": []
+  "examples": [
+   "ආයුබෝවන් ඔබට",
+   "ඔබව සාදරයෙන් පිළිගන්නවා"
+  ],
+  "en": "Greetings (Ayubowan)",
+  "category": "Greetings"
+ },
+ "Hello": {
+  "si": "හෙලෝ",
+  "video": "Hello.mp4",
+  "examples": [
+   "හලෝ",
+   "හායි"
+  ],
+  "en": "Hello",
+  "category": "Greetings"
  },
  "Thank you": {
   "si": "ස්තූතියි",
   "video": "Thank you.mp4",
-  "examples": []
+  "examples": [
+   "බොහොම ස්තූතියි",
+   "ඔබට ස්තූතියි",
+   "ස්තුතියි"
+  ],
+  "en": "Thank you",
+  "category": "Greetings"
+ },
+ "Alright": {
+  "si": "හරි",
+  "video": "Alright.mp4",
+  "examples": [
+   "හරි හරි",
+   "ඕකේ",
+   "එහෙනම් හොඳයි"
+  ],
+  "en": "Alright / OK",
+  "category": "Greetings"
+ },
+ "Good": {
+  "si": "හොඳයි",
+  "video": "Good.mp4",
+  "examples": [
+   "හොඳ",
+   "ගොඩක් හොඳයි",
+   "සාර්ථකයි"
+  ],
+  "en": "Good",
+  "category": "Adjectives"
  },
  "Yes": {
   "si": "ඔව්",
   "video": "Yes.mp4",
-  "examples": []
+  "examples": [
+   "ඔව් හරි",
+   "එහෙමයි",
+   "ඔව් එහෙම තමයි"
+  ],
+  "en": "Yes",
+  "category": "Interjection"
  },
  "No": {
   "si": "නැහැ",
   "video": "No.mp4",
-  "examples": []
+  "examples": [
+   "නෑ",
+   "එහෙම නැහැ",
+   "නැත"
+  ],
+  "en": "No",
+  "category": "Determiner"
  },
  "Help": {
   "si": "උදව්",
   "video": "Help.mp4",
-  "examples": []
+  "examples": [
+   "උදව් කරන්න",
+   "මට උදව්වක් ඕනේ",
+   "සහාය"
+  ],
+  "en": "Help",
+  "category": "Verbs"
  },
  "Again": {
   "si": "නැවත",
   "video": "Again.mp4",
-  "examples": []
+  "examples": [
+   "ආයෙත්",
+   "නැවත වරක්",
+   "තව පාරක්"
+  ],
+  "en": "Again",
+  "category": "Adverb"
  },
  "Tomorrow": {
   "si": "හෙට",
   "video": "Tomorrow.mp4",
-  "examples": []
+  "examples": [
+   "හෙට දවසේ",
+   "හෙට දිනයේ"
+  ],
+  "en": "Tomorrow",
+  "category": "Days"
  },
  "Today": {
   "si": "අද",
   "video": "Today.mp4",
-  "examples": []
+  "examples": [
+   "අද දවසේ",
+   "අද දිනයේ",
+   "මේ දවසේ"
+  ],
+  "en": "Today",
+  "category": "Days"
  },
- "Money": {
-  "si": "මුදල්",
-  "video": "Money.mp4",
-  "examples": []
+ "Day": {
+  "si": "දවස",
+  "video": "Day.mp4",
+  "examples": [
+   "දිනය",
+   "දවසක්"
+  ],
+  "en": "Day",
+  "category": "Days"
  },
- "Police": {
-  "si": "පොලිසිය",
-  "video": "Police.mp4",
-  "examples": []
+ "Time": {
+  "si": "වේලාව",
+  "video": "Time.mp4",
+  "examples": [
+   "වෙලාව",
+   "කාලය",
+   "වෙලාව කීයද"
+  ],
+  "en": "Time",
+  "category": "Days"
  },
- "Bank": {
-  "si": "බැංකුව",
-  "video": "Bank.mp4",
-  "examples": []
- },
- "Hospital": {
-  "si": "රෝහල",
-  "video": "Hospital.mp4",
-  "examples": []
- },
- "House": {
-  "si": "නිවස",
-  "video": "House.mp4",
-  "examples": []
- },
- "Card": {
-  "si": "කාඩ්පත",
-  "video": "Card.mp4",
-  "examples": []
- },
- "Sign": {
-  "si": "අත්සන",
-  "video": "Sign.mp4",
-  "examples": []
- },
- "Write": {
-  "si": "ලියන්න",
-  "video": "Write.mp4",
-  "examples": []
- },
- "Come": {
-  "si": "එන්න",
-  "video": "Come.mp4",
-  "examples": []
- },
- "Go": {
-  "si": "යන්න",
-  "video": "Go.mp4",
-  "examples": []
- },
- "Give": {
-  "si": "දෙන්න",
-  "video": "Give.mp4",
-  "examples": []
- },
- "Show": {
-  "si": "පෙන්වන්න",
-  "video": "Show.mp4",
-  "examples": []
- },
- "Stop": {
-  "si": "නවතින්න",
-  "video": "Stop.mp4",
-  "examples": []
- },
- "Understand": {
-  "si": "තේරුණා",
-  "video": "Understand.mp4",
-  "examples": []
- },
- "Problem": {
-  "si": "ප්‍රශ්නයක්",
-  "video": "Problem.mp4",
-  "examples": []
- },
- "Where": {
-  "si": "කොහෙද",
-  "video": "Where.mp4",
-  "examples": []
- },
- "When": {
-  "si": "කවදාද",
-  "video": "When.mp4",
-  "examples": []
- },
- "Why": {
-  "si": "ඇයි",
-  "video": "Why.mp4",
-  "examples": []
+ "Hour": {
+  "si": "පැය",
+  "video": "Hour.mp4",
+  "examples": [
+   "පැයක්",
+   "පැයක කාලයක්"
+  ],
+  "en": "Hour",
+  "category": "Days"
  },
  "Monday": {
   "si": "සඳුදා",
   "video": "Monday.mp4",
-  "examples": []
+  "examples": [
+   "සඳුදා දවසේ",
+   "ලබන සඳුදා"
+  ],
+  "en": "Monday",
+  "category": "Days"
  },
  "Friday": {
   "si": "සිකුරාදා",
   "video": "Friday.mp4",
-  "examples": []
+  "examples": [
+   "සිකුරාදා දවසේ",
+   "ලබන සිකුරාදා"
+  ],
+  "en": "Friday",
+  "category": "Days"
+ },
+ "Money": {
+  "si": "මුදල්",
+  "video": "Money.mp4",
+  "examples": [
+   "සල්ලි",
+   "ගෙවීම",
+   "ගාස්තුව"
+  ],
+  "en": "Money",
+  "category": "Nouns"
+ },
+ "Card": {
+  "si": "කාඩ්පත",
+  "video": "Card.mp4",
+  "examples": [
+   "හැඳුනුම්පත",
+   "කාඩ් එක",
+   "ජාතික හැඳුනුම්පත"
+  ],
+  "en": "Card / ID card",
+  "category": "Nouns"
+ },
+ "Sign": {
+  "si": "අත්සන",
+  "video": "Sign.mp4",
+  "examples": [
+   "අත්සන් කරන්න",
+   "මෙතන අත්සන් කරන්න",
+   "අත්සන යොදන්න"
+  ],
+  "en": "Signature",
+  "category": "Nouns"
+ },
+ "Problem": {
+  "si": "ප්‍රශ්නයක්",
+  "video": "Problem.mp4",
+  "examples": [
+   "ගැටලුවක්",
+   "අවුලක්",
+   "ප්‍රශ්නයක් තියෙනවා"
+  ],
+  "en": "Problem",
+  "category": "Nouns"
+ },
+ "Telephone": {
+  "si": "දුරකථනය",
+  "video": "Telephone.mp4",
+  "examples": [
+   "ෆෝන් එක",
+   "දුරකථන අංකය",
+   "කෝල් කරන්න"
+  ],
+  "en": "Telephone",
+  "category": "Nouns"
+ },
+ "You": {
+  "si": "ඔබ",
+  "video": "You.mp4",
+  "examples": [
+   "ඔයා",
+   "ඔබට",
+   "ඔබගේ"
+  ],
+  "en": "You",
+  "category": "Nouns"
+ },
+ "I": {
+  "si": "මම",
+  "video": "I.mp4",
+  "examples": [
+   "මට",
+   "මගේ"
+  ],
+  "en": "I / me",
+  "category": "Nouns"
+ },
+ "Police": {
+  "si": "පොලිසිය",
+  "video": "Police.mp4",
+  "examples": [
+   "පොලීසිය",
+   "පොලිස් ස්ථානය",
+   "පොලිස් නිලධාරියා"
+  ],
+  "en": "Police",
+  "category": "People"
  },
  "Father": {
   "si": "තාත්තා",
   "video": "Father.mp4",
-  "examples": []
+  "examples": [
+   "පියා",
+   "අප්පච්චි"
+  ],
+  "en": "Father",
+  "category": "People"
  },
  "Mother": {
   "si": "අම්මා",
   "video": "Mother.mp4",
-  "examples": []
+  "examples": [
+   "මව",
+   "අම්මගේ"
+  ],
+  "en": "Mother",
+  "category": "People"
+ },
+ "Bank": {
+  "si": "බැංකුව",
+  "video": "Bank.mp4",
+  "examples": [
+   "බැංකුවට",
+   "බැංකු ගිණුම"
+  ],
+  "en": "Bank",
+  "category": "Places"
+ },
+ "Hospital": {
+  "si": "රෝහල",
+  "video": "Hospital.mp4",
+  "examples": [
+   "ඉස්පිරිතාලය",
+   "රෝහලට"
+  ],
+  "en": "Hospital",
+  "category": "Places"
+ },
+ "House": {
+  "si": "නිවස",
+  "video": "House.mp4",
+  "examples": [
+   "ගෙදර",
+   "නිවාසය",
+   "මගේ ගෙදර"
+  ],
+  "en": "House / home",
+  "category": "Places"
+ },
+ "Shop": {
+  "si": "කඩය",
+  "video": "Shop.mp4",
+  "examples": [
+   "සාප්පුව",
+   "වෙළඳසැල"
+  ],
+  "en": "Shop",
+  "category": "Places"
+ },
+ "Location": {
+  "si": "ස්ථානය",
+  "video": "Location.mp4",
+  "examples": [
+   "තැන",
+   "පිහිටීම",
+   "ලිපිනය"
+  ],
+  "en": "Location / place",
+  "category": "Places"
+ },
+ "Write": {
+  "si": "ලියන්න",
+  "video": "Write.mp4",
+  "examples": [
+   "ලියන්න ඕනේ",
+   "මෙතන ලියන්න",
+   "පුරවන්න"
+  ],
+  "en": "Write",
+  "category": "Verbs"
+ },
+ "Come": {
+  "si": "එන්න",
+  "video": "Come.mp4",
+  "examples": [
+   "මෙහාට එන්න",
+   "ඇතුළට එන්න",
+   "ආපහු එන්න"
+  ],
+  "en": "Come",
+  "category": "Verbs"
+ },
+ "Go": {
+  "si": "යන්න",
+  "video": "Go.mp4",
+  "examples": [
+   "ඔබට යන්න පුළුවන්",
+   "එතනට යන්න",
+   "පිටත්වෙන්න"
+  ],
+  "en": "Go",
+  "category": "Verbs"
+ },
+ "Give": {
+  "si": "දෙන්න",
+  "video": "Give.mp4",
+  "examples": [
+   "මට දෙන්න",
+   "ලබා දෙන්න",
+   "භාර දෙන්න"
+  ],
+  "en": "Give",
+  "category": "Verbs"
+ },
+ "Show": {
+  "si": "පෙන්වන්න",
+  "video": "Show.mp4",
+  "examples": [
+   "පෙන්නන්න",
+   "මට පෙන්වන්න"
+  ],
+  "en": "Show",
+  "category": "Verbs"
+ },
+ "Stop": {
+  "si": "නවතින්න",
+  "video": "Stop.mp4",
+  "examples": [
+   "නවත්වන්න",
+   "නතර කරන්න"
+  ],
+  "en": "Stop",
+  "category": "Verbs"
+ },
+ "Understand": {
+  "si": "තේරුණා",
+  "video": "Understand.mp4",
+  "examples": [
+   "මට තේරුණා",
+   "තේරුම් ගත්තා",
+   "අවබෝධ වුණා"
+  ],
+  "en": "Understand",
+  "category": "Verbs"
+ },
+ "Tell": {
+  "si": "කියන්න",
+  "video": "Tell.mp4",
+  "examples": [
+   "මට කියන්න",
+   "පවසන්න",
+   "විස්තර කරන්න"
+  ],
+  "en": "Tell",
+  "category": "Verbs"
+ },
+ "See": {
+  "si": "බලන්න",
+  "video": "See.mp4",
+  "examples": [
+   "දකින්න",
+   "මෙය බලන්න"
+  ],
+  "en": "See / look",
+  "category": "Verbs"
+ },
+ "Meet": {
+  "si": "හමුවෙන්න",
+  "video": "Meet.mp4",
+  "examples": [
+   "මුණගැසෙන්න",
+   "හමුවීමක්",
+   "හම්බවෙන්න"
+  ],
+  "en": "Meet",
+  "category": "Verbs"
+ },
+ "Drink": {
+  "si": "බොන්න",
+  "video": "Drink.mp4",
+  "examples": [
+   "වතුර බොන්න",
+   "බීම",
+   "පානය කරන්න"
+  ],
+  "en": "Drink",
+  "category": "Verbs"
+ },
+ "Eat": {
+  "si": "කන්න",
+  "video": "Eat.mp4",
+  "examples": [
+   "කෑම කන්න",
+   "ආහාර ගන්න",
+   "කෑම"
+  ],
+  "en": "Eat",
+  "category": "Verbs"
+ },
+ "Fever": {
+  "si": "උණ",
+  "video": "Fever.mp4",
+  "examples": [
+   "උණ ගතියක්",
+   "මට උණයි",
+   "ඇඟ රත්වෙලා"
+  ],
+  "en": "Fever",
+  "category": "Nouns"
+ },
+ "Cough": {
+  "si": "කැස්ස",
+  "video": "Cough.mp4",
+  "examples": [
+   "කහිනවා",
+   "මට කැස්සක් තියෙනවා"
+  ],
+  "en": "Cough",
+  "category": "Verbs"
+ },
+ "Where": {
+  "si": "කොහෙද",
+  "video": "Where.mp4",
+  "examples": [
+   "කොතනද",
+   "කොහේද තියෙන්නේ",
+   "කොයි පැත්තෙද"
+  ],
+  "en": "Where",
+  "category": "Adverb"
+ },
+ "When": {
+  "si": "කවදාද",
+  "video": "When.mp4",
+  "examples": [
+   "කවද්ද",
+   "කොයි වෙලාවෙද"
+  ],
+  "en": "When",
+  "category": "Adverb"
+ },
+ "Why": {
+  "si": "ඇයි",
+  "video": "Why.mp4",
+  "examples": [
+   "මොකද",
+   "හේතුව මොකක්ද"
+  ],
+  "en": "Why",
+  "category": "Adverb"
  }
 }

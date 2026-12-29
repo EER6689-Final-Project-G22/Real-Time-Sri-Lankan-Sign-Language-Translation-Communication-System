@@ -11,10 +11,10 @@ from extract_landmarks import features, MODEL, EVERY_NTH_FRAME
 
 THRESHOLD = 0.7
 app = FastAPI()
-os.makedirs("sign_videos", exist_ok=True)
-app.mount("/videos", StaticFiles(directory="sign_videos"), name="videos")
+os.makedirs("../data/sign_videos", exist_ok=True)
+app.mount("/videos", StaticFiles(directory="../data/sign_videos"), name="videos")
 model = joblib.load("model.joblib")
-with open("concepts.json", encoding="utf-8") as f:
+with open("../slsl/rag/knowledge_base/concepts.json", encoding="utf-8") as f:
     concepts = json.load(f)
 detector = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
     base_options=python.BaseOptions(model_asset_path=MODEL), num_hands=2))
@@ -53,7 +53,7 @@ def clean(s):
 @app.get("/reply")
 def reply(text: str):
     for c in concepts.values():
-        if clean(c["si"]) == clean(text) and os.path.exists("sign_videos/" + c["video"]):
+        if clean(c["si"]) == clean(text) and os.path.exists("../data/sign_videos/" + c["video"]):
             return {"video": "/videos/" + c["video"]}
     return {"video": None}
 

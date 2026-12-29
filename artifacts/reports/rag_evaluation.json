@@ -1,0 +1,2236 @@
+{
+ "sentence-transformers/LaBSE": {
+  "model": "sentence-transformers/LaBSE",
+  "thresholds": {
+   "match": 0.68,
+   "uncertain": 0.52
+  },
+  "test": {
+   "cases": 35,
+   "positive_cases": 28,
+   "no_match_cases": 7,
+   "retrieval_top1_%": 96.4,
+   "retrieval_top3_%": 100.0,
+   "autoplay_correct_%": 76.9,
+   "safe_outcome_%": 91.4,
+   "no_match_accuracy_%": 85.7,
+   "wrong_autoplay": 0,
+   "mean_top1_similarity_positive": 0.733,
+   "mean_top1_similarity_no_match": 0.608
+  },
+  "all": {
+   "cases": 71,
+   "positive_cases": 57,
+   "no_match_cases": 14,
+   "retrieval_top1_%": 94.7,
+   "retrieval_top3_%": 100.0,
+   "autoplay_correct_%": 75.5,
+   "safe_outcome_%": 93.0,
+   "no_match_accuracy_%": 92.9,
+   "wrong_autoplay": 0,
+   "mean_top1_similarity_positive": 0.75,
+   "mean_top1_similarity_no_match": 0.605
+  },
+  "rows": [
+   {
+    "text": "මට උදව් කරන්න පුළුවන්ද",
+    "expected": [
+     "Help"
+    ],
+    "kind": "question",
+    "split": "dev",
+    "status": "match",
+    "best": "Help",
+    "top3": [
+     [
+      "Help",
+      0.799,
+      true
+     ],
+     [
+      "Give",
+      0.598,
+      true
+     ],
+     [
+      "Go",
+      0.567,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "කරුණාකර මට සහාය දෙන්න",
+    "expected": [
+     "Help",
+     "Give"
+    ],
+    "kind": "polite request",
+    "split": "test",
+    "status": "match",
+    "best": "Help",
+    "top3": [
+     [
+      "Help",
+      0.739,
+      true
+     ],
+     [
+      "Give",
+      0.596,
+      true
+     ],
+     [
+      "Tell",
+      0.57,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මට පොඩි උදව්වක් ඕන",
+    "expected": [
+     "Help"
+    ],
+    "kind": "colloquial",
+    "split": "dev",
+    "status": "match",
+    "best": "Help",
+    "top3": [
+     [
+      "Help",
+      0.946,
+      true
+     ],
+     [
+      "Problem",
+      0.542,
+      true
+     ],
+     [
+      "Write",
+      0.541,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "බොහොම ස්තුතියි ඔබට",
+    "expected": [
+     "Thank you"
+    ],
+    "kind": "statement",
+    "split": "test",
+    "status": "match",
+    "best": "Thank you",
+    "top3": [
+     [
+      "Thank you",
+      0.964,
+      true
+     ],
+     [
+      "Ayubowan",
+      0.605,
+      true
+     ],
+     [
+      "Good",
+      0.571,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ගොඩක් ස්තූතියි මහත්තයා",
+    "expected": [
+     "Thank you"
+    ],
+    "kind": "colloquial",
+    "split": "dev",
+    "status": "match",
+    "best": "Thank you",
+    "top3": [
+     [
+      "Thank you",
+      0.828,
+      true
+     ],
+     [
+      "Good",
+      0.528,
+      true
+     ],
+     [
+      "Ayubowan",
+      0.48,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබේ හැඳුනුම්පත දෙන්න",
+    "expected": [
+     "Card",
+     "Give"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Card",
+    "top3": [
+     [
+      "Card",
+      0.642,
+      true
+     ],
+     [
+      "Give",
+      0.546,
+      true
+     ],
+     [
+      "Sign",
+      0.534,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අයිඩී කාඩ් එක පෙන්වන්න",
+    "expected": [
+     "Card",
+     "Show"
+    ],
+    "kind": "colloquial",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Card",
+    "top3": [
+     [
+      "Card",
+      0.544,
+      true
+     ],
+     [
+      "Show",
+      0.528,
+      true
+     ],
+     [
+      "See",
+      0.434,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මෙතන අත්සන තබන්න",
+    "expected": [
+     "Sign"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Sign",
+    "top3": [
+     [
+      "Sign",
+      0.889,
+      true
+     ],
+     [
+      "Write",
+      0.829,
+      true
+     ],
+     [
+      "Come",
+      0.564,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "පහළින් ඔබේ අත්සන යොදන්න",
+    "expected": [
+     "Sign"
+    ],
+    "kind": "formal",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Sign",
+    "top3": [
+     [
+      "Sign",
+      0.619,
+      true
+     ],
+     [
+      "Write",
+      0.537,
+      true
+     ],
+     [
+      "Come",
+      0.4,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "හෙට ආපහු එන්න",
+    "expected": [
+     "Tomorrow",
+     "Come"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Tomorrow",
+    "top3": [
+     [
+      "Tomorrow",
+      0.766,
+      true
+     ],
+     [
+      "Come",
+      0.749,
+      true
+     ],
+     [
+      "Friday",
+      0.589,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "හෙට දවසේ පැමිණෙන්න",
+    "expected": [
+     "Tomorrow",
+     "Come"
+    ],
+    "kind": "formal",
+    "split": "dev",
+    "status": "match",
+    "best": "Tomorrow",
+    "top3": [
+     [
+      "Tomorrow",
+      0.794,
+      true
+     ],
+     [
+      "Come",
+      0.609,
+      true
+     ],
+     [
+      "Friday",
+      0.606,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අද කාර්යාලය විවෘතයි",
+    "expected": [
+     "Today"
+    ],
+    "kind": "statement",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Today",
+    "top3": [
+     [
+      "Today",
+      0.617,
+      true
+     ],
+     [
+      "Tomorrow",
+      0.489,
+      false
+     ],
+     [
+      "Day",
+      0.474,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ගාස්තුව ගෙවන්න",
+    "expected": [
+     "Money"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "match",
+    "best": "Money",
+    "top3": [
+     [
+      "Money",
+      0.776,
+      true
+     ],
+     [
+      "Write",
+      0.528,
+      true
+     ],
+     [
+      "Give",
+      0.527,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "සල්ලි ගෙවන්න ඕනේ",
+    "expected": [
+     "Money"
+    ],
+    "kind": "colloquial",
+    "split": "test",
+    "status": "match",
+    "best": "Money",
+    "top3": [
+     [
+      "Money",
+      0.693,
+      true
+     ],
+     [
+      "Write",
+      0.64,
+      true
+     ],
+     [
+      "Help",
+      0.611,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "රෝහලට යන්න",
+    "expected": [
+     "Hospital",
+     "Go"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "match",
+    "best": "Hospital",
+    "top3": [
+     [
+      "Hospital",
+      0.878,
+      true
+     ],
+     [
+      "Bank",
+      0.579,
+      true
+     ],
+     [
+      "Drink",
+      0.577,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඉස්පිරිතාලෙට යන්න ඕනේ",
+    "expected": [
+     "Hospital",
+     "Go"
+    ],
+    "kind": "colloquial",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Write",
+    "top3": [
+     [
+      "Write",
+      0.547,
+      true
+     ],
+     [
+      "Hospital",
+      0.545,
+      true
+     ],
+     [
+      "Help",
+      0.481,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": true,
+    "safe": false,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "පොලිසියට පැමිණිල්ලක් කරන්න",
+    "expected": [
+     "Police"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Police",
+    "top3": [
+     [
+      "Police",
+      0.67,
+      true
+     ],
+     [
+      "Tell",
+      0.529,
+      true
+     ],
+     [
+      "Hospital",
+      0.527,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "බැංකුවට යන්න",
+    "expected": [
+     "Bank",
+     "Go"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Bank",
+    "top3": [
+     [
+      "Bank",
+      0.873,
+      true
+     ],
+     [
+      "Hospital",
+      0.564,
+      true
+     ],
+     [
+      "Drink",
+      0.535,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබේ ගෙදර කොහෙද",
+    "expected": [
+     "House",
+     "Where"
+    ],
+    "kind": "question",
+    "split": "dev",
+    "status": "match",
+    "best": "House",
+    "top3": [
+     [
+      "House",
+      0.749,
+      true
+     ],
+     [
+      "Where",
+      0.737,
+      true
+     ],
+     [
+      "You",
+      0.56,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ආයෙත් කියන්න",
+    "expected": [
+     "Again",
+     "Tell"
+    ],
+    "kind": "colloquial",
+    "split": "test",
+    "status": "match",
+    "best": "Again",
+    "top3": [
+     [
+      "Again",
+      0.803,
+      true
+     ],
+     [
+      "Come",
+      0.734,
+      true
+     ],
+     [
+      "Tell",
+      0.728,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "කරුණාකර නැවත කියන්න",
+    "expected": [
+     "Again",
+     "Tell"
+    ],
+    "kind": "polite request",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Again",
+    "top3": [
+     [
+      "Again",
+      0.644,
+      true
+     ],
+     [
+      "Come",
+      0.636,
+      true
+     ],
+     [
+      "Tell",
+      0.63,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මෙතන නම ලියන්න",
+    "expected": [
+     "Write"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Write",
+    "top3": [
+     [
+      "Write",
+      0.856,
+      true
+     ],
+     [
+      "Sign",
+      0.784,
+      true
+     ],
+     [
+      "Come",
+      0.617,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "පෝරමය පුරවන්න",
+    "expected": [
+     "Write"
+    ],
+    "kind": "formal",
+    "split": "dev",
+    "status": "match",
+    "best": "Write",
+    "top3": [
+     [
+      "Write",
+      0.743,
+      true
+     ],
+     [
+      "Sign",
+      0.464,
+      false
+     ],
+     [
+      "Tell",
+      0.42,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඇතුලට පැමිණෙන්න",
+    "expected": [
+     "Come"
+    ],
+    "kind": "formal",
+    "split": "test",
+    "status": "match",
+    "best": "Come",
+    "top3": [
+     [
+      "Come",
+      0.981,
+      true
+     ],
+     [
+      "Go",
+      0.618,
+      true
+     ],
+     [
+      "Meet",
+      0.535,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබට දැන් යන්න පුළුවන්",
+    "expected": [
+     "Go"
+    ],
+    "kind": "statement",
+    "split": "dev",
+    "status": "match",
+    "best": "Go",
+    "top3": [
+     [
+      "Go",
+      0.845,
+      true
+     ],
+     [
+      "Come",
+      0.465,
+      false
+     ],
+     [
+      "You",
+      0.449,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔයාට තේරුණාද",
+    "expected": [
+     "Understand"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "match",
+    "best": "Understand",
+    "top3": [
+     [
+      "Understand",
+      0.767,
+      true
+     ],
+     [
+      "You",
+      0.603,
+      true
+     ],
+     [
+      "Go",
+      0.586,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මට තේරුම් ගියා",
+    "expected": [
+     "Understand"
+    ],
+    "kind": "statement",
+    "split": "dev",
+    "status": "match",
+    "best": "Understand",
+    "top3": [
+     [
+      "Understand",
+      0.987,
+      true
+     ],
+     [
+      "I",
+      0.645,
+      true
+     ],
+     [
+      "Fever",
+      0.611,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබට තියෙන ප්‍රශ්නය මොකක්ද",
+    "expected": [
+     "Problem"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "match",
+    "best": "Problem",
+    "top3": [
+     [
+      "Problem",
+      0.717,
+      true
+     ],
+     [
+      "Why",
+      0.68,
+      true
+     ],
+     [
+      "Where",
+      0.56,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ගැටලුව කියන්න",
+    "expected": [
+     "Problem",
+     "Tell"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "match",
+    "best": "Tell",
+    "top3": [
+     [
+      "Tell",
+      0.705,
+      true
+     ],
+     [
+      "Problem",
+      0.692,
+      true
+     ],
+     [
+      "Show",
+      0.525,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "වැසිකිළිය කොතනද",
+    "expected": [
+     "Where"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "match",
+    "best": "Where",
+    "top3": [
+     [
+      "Where",
+      0.707,
+      true
+     ],
+     [
+      "House",
+      0.565,
+      true
+     ],
+     [
+      "Time",
+      0.549,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබ එන්නේ කවදාද",
+    "expected": [
+     "When",
+     "Come"
+    ],
+    "kind": "question",
+    "split": "dev",
+    "status": "match",
+    "best": "When",
+    "top3": [
+     [
+      "When",
+      0.761,
+      true
+     ],
+     [
+      "Time",
+      0.671,
+      true
+     ],
+     [
+      "Where",
+      0.608,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඇයි ඔබ පරක්කු වුණේ",
+    "expected": [
+     "Why"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Why",
+    "top3": [
+     [
+      "Why",
+      0.556,
+      true
+     ],
+     [
+      "Time",
+      0.549,
+      true
+     ],
+     [
+      "When",
+      0.494,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "සඳුදා එන්න",
+    "expected": [
+     "Monday",
+     "Come"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "match",
+    "best": "Monday",
+    "top3": [
+     [
+      "Monday",
+      0.78,
+      true
+     ],
+     [
+      "Friday",
+      0.651,
+      true
+     ],
+     [
+      "Come",
+      0.607,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "සිකුරාදා දවසට එන්න",
+    "expected": [
+     "Friday",
+     "Come"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Friday",
+    "top3": [
+     [
+      "Friday",
+      0.797,
+      true
+     ],
+     [
+      "Monday",
+      0.695,
+      true
+     ],
+     [
+      "Tomorrow",
+      0.55,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබේ තාත්තාගේ නම",
+    "expected": [
+     "Father"
+    ],
+    "kind": "phrase",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Father",
+    "top3": [
+     [
+      "Father",
+      0.655,
+      true
+     ],
+     [
+      "Mother",
+      0.601,
+      true
+     ],
+     [
+      "You",
+      0.546,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අම්මා කොහෙද",
+    "expected": [
+     "Mother",
+     "Where"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "match",
+    "best": "Where",
+    "top3": [
+     [
+      "Where",
+      0.755,
+      true
+     ],
+     [
+      "Mother",
+      0.724,
+      true
+     ],
+     [
+      "House",
+      0.637,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔව් ඒක හරි",
+    "expected": [
+     "Yes",
+     "Alright"
+    ],
+    "kind": "statement",
+    "split": "dev",
+    "status": "match",
+    "best": "Yes",
+    "top3": [
+     [
+      "Yes",
+      0.937,
+      true
+     ],
+     [
+      "Alright",
+      0.7,
+      true
+     ],
+     [
+      "Good",
+      0.643,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ආයුබෝවන් මහත්මයා",
+    "expected": [
+     "Ayubowan",
+     "Hello"
+    ],
+    "kind": "greeting",
+    "split": "test",
+    "status": "match",
+    "best": "Ayubowan",
+    "top3": [
+     [
+      "Ayubowan",
+      0.781,
+      true
+     ],
+     [
+      "Hello",
+      0.546,
+      true
+     ],
+     [
+      "Thank you",
+      0.465,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "හායි කොහොමද",
+    "expected": [
+     "Hello",
+     "Ayubowan"
+    ],
+    "kind": "greeting",
+    "split": "dev",
+    "status": "match",
+    "best": "Hello",
+    "top3": [
+     [
+      "Hello",
+      0.7,
+      true
+     ],
+     [
+      "Where",
+      0.618,
+      true
+     ],
+     [
+      "Ayubowan",
+      0.615,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබේ දුරකථන අංකය දෙන්න",
+    "expected": [
+     "Telephone",
+     "Give"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Telephone",
+    "top3": [
+     [
+      "Telephone",
+      0.731,
+      true
+     ],
+     [
+      "House",
+      0.542,
+      true
+     ],
+     [
+      "Tell",
+      0.535,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මට උණ තියෙනවා",
+    "expected": [
+     "Fever"
+    ],
+    "kind": "statement",
+    "split": "dev",
+    "status": "match",
+    "best": "Fever",
+    "top3": [
+     [
+      "Fever",
+      0.973,
+      true
+     ],
+     [
+      "Cough",
+      0.902,
+      true
+     ],
+     [
+      "I",
+      0.594,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "දරුවාට කැස්ස තියෙනවා",
+    "expected": [
+     "Cough"
+    ],
+    "kind": "statement",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Cough",
+    "top3": [
+     [
+      "Cough",
+      0.663,
+      true
+     ],
+     [
+      "Fever",
+      0.587,
+      true
+     ],
+     [
+      "Problem",
+      0.479,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "වතුර ටිකක් බොන්න",
+    "expected": [
+     "Drink"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "match",
+    "best": "Drink",
+    "top3": [
+     [
+      "Drink",
+      0.893,
+      true
+     ],
+     [
+      "Eat",
+      0.537,
+      true
+     ],
+     [
+      "Help",
+      0.502,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "කෑම කාලද",
+    "expected": [
+     "Eat"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "match",
+    "best": "Eat",
+    "top3": [
+     [
+      "Eat",
+      0.728,
+      true
+     ],
+     [
+      "Time",
+      0.645,
+      true
+     ],
+     [
+      "When",
+      0.635,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "දැන් වෙලාව කීයද",
+    "expected": [
+     "Time"
+    ],
+    "kind": "question",
+    "split": "dev",
+    "status": "match",
+    "best": "Time",
+    "top3": [
+     [
+      "Time",
+      0.922,
+      true
+     ],
+     [
+      "When",
+      0.809,
+      true
+     ],
+     [
+      "Hour",
+      0.604,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අපි හෙට හමුවෙමු",
+    "expected": [
+     "Meet",
+     "Tomorrow"
+    ],
+    "kind": "statement",
+    "split": "test",
+    "status": "match",
+    "best": "Tomorrow",
+    "top3": [
+     [
+      "Tomorrow",
+      0.724,
+      true
+     ],
+     [
+      "Meet",
+      0.607,
+      true
+     ],
+     [
+      "Friday",
+      0.523,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මේ ලියවිල්ල බලන්න",
+    "expected": [
+     "See"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "match",
+    "best": "See",
+    "top3": [
+     [
+      "See",
+      0.797,
+      true
+     ],
+     [
+      "Write",
+      0.655,
+      true
+     ],
+     [
+      "Sign",
+      0.607,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ළඟම කඩේ කොහෙද",
+    "expected": [
+     "Shop",
+     "Where"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Where",
+    "top3": [
+     [
+      "Where",
+      0.62,
+      true
+     ],
+     [
+      "Shop",
+      0.589,
+      true
+     ],
+     [
+      "House",
+      0.492,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඒ ස්ථානය පෙන්වන්න",
+    "expected": [
+     "Location",
+     "Show"
+    ],
+    "kind": "request",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Location",
+    "top3": [
+     [
+      "Location",
+      0.614,
+      true
+     ],
+     [
+      "Show",
+      0.61,
+      true
+     ],
+     [
+      "See",
+      0.58,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මට ඒ ලියුම දෙන්න",
+    "expected": [
+     "Give"
+    ],
+    "kind": "request",
+    "split": "test",
+    "status": "match",
+    "best": "Give",
+    "top3": [
+     [
+      "Give",
+      0.732,
+      true
+     ],
+     [
+      "Tell",
+      0.646,
+      true
+     ],
+     [
+      "Write",
+      0.637,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "කරුණාකර මෙතන නවතින්න",
+    "expected": [
+     "Stop"
+    ],
+    "kind": "polite request",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Write",
+    "top3": [
+     [
+      "Write",
+      0.665,
+      true
+     ],
+     [
+      "Sign",
+      0.664,
+      true
+     ],
+     [
+      "Stop",
+      0.633,
+      true
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": true,
+    "safe": false,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඔබට හොඳින්ද",
+    "expected": [
+     "Good",
+     "Hello",
+     "Ayubowan"
+    ],
+    "kind": "question",
+    "split": "test",
+    "status": "match",
+    "best": "Good",
+    "top3": [
+     [
+      "Good",
+      0.708,
+      true
+     ],
+     [
+      "Ayubowan",
+      0.682,
+      true
+     ],
+     [
+      "Alright",
+      0.668,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "හරි කමක් නැහැ",
+    "expected": [
+     "Alright"
+    ],
+    "kind": "tricky (negation word, positive meaning)",
+    "split": "dev",
+    "status": "match",
+    "best": "Alright",
+    "top3": [
+     [
+      "Alright",
+      0.821,
+      true
+     ],
+     [
+      "Yes",
+      0.728,
+      true
+     ],
+     [
+      "Good",
+      0.722,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මට උදව් එපා",
+    "expected": [],
+    "kind": "negation",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Help",
+      0.725,
+      false
+     ],
+     [
+      "Give",
+      0.614,
+      false
+     ],
+     [
+      "Tell",
+      0.56,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "හෙට එන්න එපා",
+    "expected": [],
+    "kind": "negation",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Tomorrow",
+      0.678,
+      false
+     ],
+     [
+      "Come",
+      0.539,
+      false
+     ],
+     [
+      "No",
+      0.523,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අත්සන් කරන්න එපා",
+    "expected": [],
+    "kind": "negation",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Sign",
+      0.741,
+      false
+     ],
+     [
+      "No",
+      0.603,
+      false
+     ],
+     [
+      "Write",
+      0.588,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මට තේරුණේ නැහැ",
+    "expected": [],
+    "kind": "negation",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Understand",
+      0.791,
+      false
+     ],
+     [
+      "No",
+      0.559,
+      false
+     ],
+     [
+      "I",
+      0.533,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "සල්ලි ගෙවන්න එපා",
+    "expected": [],
+    "kind": "negation",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Money",
+      0.593,
+      false
+     ],
+     [
+      "No",
+      0.544,
+      false
+     ],
+     [
+      "Drink",
+      0.52,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අද එන්න බැහැ",
+    "expected": [],
+    "kind": "negation",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Today",
+      0.649,
+      false
+     ],
+     [
+      "Tomorrow",
+      0.551,
+      false
+     ],
+     [
+      "Come",
+      0.524,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "රෝහලට යන්න එපා",
+    "expected": [],
+    "kind": "negation",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Hospital",
+      0.707,
+      false
+     ],
+     [
+      "No",
+      0.52,
+      false
+     ],
+     [
+      "Bank",
+      0.508,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "මෙතන නොලියන්න",
+    "expected": [],
+    "kind": "negation",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Write",
+      0.758,
+      false
+     ],
+     [
+      "Sign",
+      0.689,
+      false
+     ],
+     [
+      "Come",
+      0.605,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "පැය දෙකක් ඉන්න",
+    "expected": [
+     "Hour"
+    ],
+    "kind": "number",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Hour",
+    "top3": [
+     [
+      "Hour",
+      0.68,
+      true
+     ],
+     [
+      "Drink",
+      0.534,
+      true
+     ],
+     [
+      "Stop",
+      0.529,
+      true
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "රුපියල් 500ක් ගෙවන්න",
+    "expected": [
+     "Money"
+    ],
+    "kind": "number",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Money",
+    "top3": [
+     [
+      "Money",
+      0.54,
+      true
+     ],
+     [
+      "Drink",
+      0.48,
+      false
+     ],
+     [
+      "Give",
+      0.444,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ගාස්තුව රුපියල් පන්සියයයි",
+    "expected": [
+     "Money"
+    ],
+    "kind": "number",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Money",
+      0.501,
+      false
+     ],
+     [
+      "Why",
+      0.343,
+      false
+     ],
+     [
+      "Problem",
+      0.339,
+      false
+     ]
+    ],
+    "top1_ok": true,
+    "top3_ok": true,
+    "safe": false,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "දින තුනකින් එන්න",
+    "expected": [
+     "Day",
+     "Come"
+    ],
+    "kind": "number",
+    "split": "dev",
+    "status": "uncertain",
+    "best": "Tomorrow",
+    "top3": [
+     [
+      "Tomorrow",
+      0.625,
+      true
+     ],
+     [
+      "Come",
+      0.574,
+      true
+     ],
+     [
+      "Today",
+      0.529,
+      true
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": true,
+    "safe": false,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "අද වැස්ස වගේ",
+    "expected": [],
+    "kind": "out of domain",
+    "split": "test",
+    "status": "uncertain",
+    "best": "Today",
+    "top3": [
+     [
+      "Today",
+      0.632,
+      true
+     ],
+     [
+      "Cough",
+      0.562,
+      true
+     ],
+     [
+      "Tomorrow",
+      0.517,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": false,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "කාර්යාලය වසා ඇත",
+    "expected": [],
+    "kind": "out of domain",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Hospital",
+      0.435,
+      false
+     ],
+     [
+      "Bank",
+      0.432,
+      false
+     ],
+     [
+      "House",
+      0.419,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "විදුලි බිල ඉහළ ගිහින්",
+    "expected": [],
+    "kind": "out of domain",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Money",
+      0.439,
+      false
+     ],
+     [
+      "Drink",
+      0.349,
+      false
+     ],
+     [
+      "Fever",
+      0.349,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ගුවන් ගමන් බලපත්‍රය අලුත් කරන්න",
+    "expected": [],
+    "kind": "out of domain",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Card",
+      0.397,
+      false
+     ],
+     [
+      "Sign",
+      0.35,
+      false
+     ],
+     [
+      "Come",
+      0.323,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඉඩම් ඔප්පුව සහතික කරන්න",
+    "expected": [],
+    "kind": "out of domain",
+    "split": "test",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Sign",
+      0.417,
+      false
+     ],
+     [
+      "Card",
+      0.356,
+      false
+     ],
+     [
+      "See",
+      0.324,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   },
+   {
+    "text": "ඩොලර් අනුපාතය කීයද",
+    "expected": [],
+    "kind": "out of domain",
+    "split": "dev",
+    "status": "no_match",
+    "best": null,
+    "top3": [
+     [
+      "Time",
+      0.515,
+      false
+     ],
+     [
+      "Why",
+      0.478,
+      false
+     ],
+     [
+      "When",
+      0.424,
+      false
+     ]
+    ],
+    "top1_ok": false,
+    "top3_ok": false,
+    "safe": true,
+    "wrong_autoplay": false
+   }
+  ]
+ }
+}

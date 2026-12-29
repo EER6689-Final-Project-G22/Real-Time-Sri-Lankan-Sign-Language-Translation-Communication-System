@@ -5,9 +5,9 @@ from mediapipe.tasks.python import vision
 from extract_landmarks import features
 
 pose = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
-    base_options=python.BaseOptions(model_asset_path="pose_landmarker_lite.task")))
+    base_options=python.BaseOptions(model_asset_path="../assets/mediapipe/pose_landmarker_lite.task")))
 face = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
-    base_options=python.BaseOptions(model_asset_path="face_landmarker.task"),
+    base_options=python.BaseOptions(model_asset_path="../assets/mediapipe/face_landmarker.task"),
     output_face_blendshapes=True))
 
 def body_values(points, w, h):

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignBridge SLSL – සංඥා භාෂා සන්නිවේදනය</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🤟</div>
+    <div><h1>SignBridge SLSL</h1><p>ශ්‍රී ලාංකික සංඥා භාෂාව ⇄ සිංහල</p></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Main navigation">
+    <button role="tab" data-view="home" aria-selected="true">Dashboard</button>
+    <button role="tab" data-view="sign">SLSL → සිංහල</button>
+    <button role="tab" data-view="text">සිංහල → SLSL</button>
+    <button role="tab" data-view="model">Model &amp; Evaluation</button>
+  </nav>
+  <div id="sys" class="pill" aria-live="polite">Checking system…</div>
+</header>
+
+<main>
+<!-- ================================================================ DASHBOARD -->
+<section id="view-home" class="view active" aria-label="Dashboard">
+  <div class="hero">
+    <h2>Two-way communication at the service counter</h2>
+    <p>A Deaf visitor signs in Sri Lankan Sign Language; the officer reads Sinhala.
+       The officer types Sinhala; the visitor sees the approved SLSL sign video.</p>
+  </div>
+  <div class="grid2">
+    <article class="card dir sign">
+      <h3>SLSL → සිංහල</h3>
+      <p>Webcam → MediaPipe landmarks → sequence model → Sinhala text (+ speech).</p>
+      <div class="status-line" id="homeRec">—</div>
+      <button class="btn primary" data-go="sign">Start sign recognition</button>
+    </article>
+    <article class="card dir text">
+      <h3>සිංහල → SLSL</h3>
+      <p>Sinhala text → LaBSE embedding → semantic retrieval + meaning checks → approved sign video.</p>
+      <div class="status-line" id="homeRag">—</div>
+      <button class="btn teal" data-go="text">Translate Sinhala text</button>
+    </article>
+  </div>
+  <article class="card">
+    <div class="row-between"><h3>Recent conversation</h3>
+      <button class="btn ghost small" data-clear-log>Clear conversation</button></div>
+    <div class="log" data-log><p class="empty">No messages yet. Results from both directions appear here.</p></div>
+  </article>
+</section>
+
+<!-- ================================================================ SIGN -> TEXT -->
+<section id="view-sign" class="view" aria-label="SLSL to Sinhala">
+  <div class="grid-sign">
+    <article class="card">
+      <h3>ඔබේ සංඥාව · Your sign</h3>
+      <div class="cam-wrap">
+        <video id="cam" autoplay playsinline muted></video>
+        <div id="camEmpty" class="cam-empty">Camera is off</div>
+        <div id="camBadge" class="badge" hidden>● CAMERA ON</div>
+      </div>
+      <div class="controls">
+        <label for="mode" class="sr">Capture mode</label>
+        <select id="mode" class="btn">
+          <option value="timed">Timed capture (3.2 s, like the dataset)</option>
+          <option value="auto">Continuous (lower hands to finish)</option>
+        </select>
+        <label class="check"><input type="checkbox" id="mirror"> Mirror input</label>
+      </div>
+      <div class="controls">
+        <button id="startRec" class="btn primary">▶ Start recognition</button>
+        <button id="recordSign" class="btn teal" disabled>● Record sign</button>
+        <button id="stopRec" class="btn danger" disabled>■ Stop</button>
+      </div>
+      <div id="countdown" class="countdown" hidden></div>
+      <div id="recStatus" class="status-box" aria-live="polite">Press “Start recognition” and allow the camera. Timed mode: press “Record sign”, wait for the countdown and sign within 3.2 seconds.</div>
+      <div class="meter"><span id="frameMeter"></span></div>
+      <p class="hint">Tips: face the camera, keep both hands inside the frame, good light, one sign at a time.</p>
+    </article>
+
+    <article class="card">
+      <h3>හඳුනාගත් පණිවිඩය · Result</h3>
+      <div id="recResult" class="result empty-state">
+        <p class="empty">No sign recognised yet.</p>
+      </div>
+      <div class="controls">
+        <button id="speak" class="btn ghost" disabled>🔊 Speak (TTS)</button>
+        <button id="clearSign" class="btn ghost">Clear</button>
+      </div>
+      <p id="ttsNote" class="hint"></p>
+      <h4>Top-5 predictions</h4>
+      <ol id="top5" class="top5"><li class="empty">—</li></ol>
+    </article>
+  </div>
+  <article class="card">
+    <div class="row-between"><h3>Conversation</h3>
+      <button class="btn ghost small" data-clear-log>Clear conversation</button></div>
+    <div class="log" data-log></div>
+  </article>
+</section>
+
+<!-- ================================================================ TEXT -> SIGN -->
+<section id="view-text" class="view" aria-label="Sinhala to SLSL">
+  <div class="grid-sign">
+    <article class="card">
+      <h3>නිලධාරියාගේ පණිවිඩය · Officer’s message</h3>
+      <label for="msg" class="sr">Sinhala text</label>
+      <textarea id="msg" rows="3" placeholder="සිංහලෙන් type කරන්න… (උදා: මට උදව් කරන්න පුළුවන්ද?)"></textarea>
+      <div class="controls">
+        <button id="translate" class="btn teal">සංඥාවට හරවන්න · Translate</button>
+        <button id="clearText" class="btn ghost">Clear</button>
+      </div>
+      <h4>Example phrases</h4>
+      <div id="examples" class="chips"></div>
+      <div id="ragStatus" class="status-box" aria-live="polite">Type a Sinhala message and press Translate.</div>
+      <h4>Retrieved top-3 (cosine similarity)</h4>
+      <div id="top3" class="cands"><p class="empty">—</p></div>
+      <p class="hint" id="ragPipe"></p>
+    </article>
+    <article class="card">
+      <h3>සංඥා වීඩියෝව · Sign video</h3>
+      <div id="matched" class="result empty-state"><p class="empty">No phrase selected.</p></div>
+      <div class="video-wrap">
+        <video id="signVid" controls playsinline muted loop hidden></video>
+        <div id="vidEmpty" class="cam-empty">The approved sign video will play here.</div>
+      </div>
+      <details class="vocab"><summary>Approved vocabulary (<span id="vocabCount">0</span>)</summary>
+        <div id="vocab" class="chips"></div></details>
+    </article>
+  </div>
+  <article class="card">
+    <div class="row-between"><h3>Conversation</h3>
+      <button class="btn ghost small" data-clear-log>Clear conversation</button></div>
+    <div class="log" data-log></div>
+  </article>
+</section>
+
+<!-- ================================================================ MODEL -->
+<section id="view-model" class="view" aria-label="Model and evaluation">
+  <div id="modelBody"><p class="empty">Loading…</p></div>
+</section>
+</main>
+<footer>EER6689 Final Project · Open University of Sri Lanka · Dataset: SSL400 (CC BY-NC-SA 4.0)</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
