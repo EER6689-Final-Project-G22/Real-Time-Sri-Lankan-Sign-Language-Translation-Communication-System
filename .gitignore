@@ -57,10 +57,9 @@ datasets/
 recordings/
 raw_videos/
 Dataset - Original/
-data/sign_videos/
-__pycache__/
+**/data/sign_videos/
 
-# ---- SLSL prototype: generated / large files ----
-data/processed/
-artifacts/cache/
+# ---- SLSL model: generated / large files ----
+**/data/processed/
+**/artifacts/cache/
 SSL400/
